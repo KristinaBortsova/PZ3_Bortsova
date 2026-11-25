@@ -35,6 +35,7 @@
         <AssociationConnector Association="PZ4_ModulModel.FK_Inspections_Statuses_Inspections" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Properties_Statuses_Properties" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Properties_Type_Property" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="PZ4_ModulModel.LoginHistory" Width="1.5" PointX="10.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

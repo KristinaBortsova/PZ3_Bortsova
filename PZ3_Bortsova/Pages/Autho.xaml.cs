@@ -1,4 +1,6 @@
 ﻿using PasswordHashing;
+using PZ3_Bortsova.Models;
+using PZ3_Bortsova.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +15,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using PZ3_Bortsova.Services;
 
 namespace PZ3_Bortsova.Pages
 {
@@ -21,10 +22,14 @@ namespace PZ3_Bortsova.Pages
     {
         int click = 0;
         string currentCaptcha = "";
-
+        int lockoutLevel = 0;
+        int secondsLeft = 0;
+        System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer();
         public Autho()
         {
             InitializeComponent();
+            timer.Interval = TimeSpan.FromSeconds(1);
+            timer.Tick += Timer_Tick;
         }
 
         private void btnRegistr_Click(object sender, RoutedEventArgs e)
@@ -65,12 +70,14 @@ namespace PZ3_Bortsova.Pages
                 {
                     if (user != null)
                     {
+                        LogAttempt(login, true, null);
                         MessageBox.Show("Вы успешно вошли. Добро пожаловать", "Успех");
                         click = 0;
                         NavigationService.Navigate(new Client(user, "Клиент"));
                     }
                     else
                     {
+                        LogAttempt(login, false, "Неверный логин или пароль");
                         MessageBox.Show($"Неверный логин или пароль. Попытка {click} из 2.", "Ошибка");
 
                         if (click == 2)
@@ -81,17 +88,19 @@ namespace PZ3_Bortsova.Pages
                 }
                 else if (click > 2)
                 {
-                    if (user != null && txtboxCaptcha.Text.Trim() == currentCaptcha)
+                    if (user != null && txtboxCaptchaVvod.Text.Trim() == currentCaptcha.Trim())
                     {
+                        LogAttempt(login, true, null);
                         MessageBox.Show("Вы успешно вошли. Добро пожаловать", "Успех");
                         click = 0;
+                        lockoutLevel = 0;
                         NavigationService.Navigate(new Client(user, "Клиент"));
                     }
                     else
                     {
+                        LogAttempt(login, false, "Неверный логин, пароль или капча");
                         MessageBox.Show("Неверный логин, пароль или капча", "Ошибка");
-                        GenerateCaptcha();
-                        txtboxCaptchaVvod.Text = "";
+                        StartLockout();
                     }
                 }
             }
@@ -100,9 +109,66 @@ namespace PZ3_Bortsova.Pages
                 MessageBox.Show("Ошибка подключения к БД: " + ex.Message, "Ошибка");
             }
         }
+        private void StartLockout()
+        {
+            if (lockoutLevel == 0) secondsLeft = 10;
+            else if (lockoutLevel == 1) secondsLeft = 20;
+            else secondsLeft = 30;
+            lockoutLevel++;
+
+            txtbLogin.IsEnabled = false;
+            pswbPassword.IsEnabled = false;
+            btnEnter.IsEnabled = false;
+            btnRegistr.IsEnabled = false;
+            txtboxCaptchaVvod.IsEnabled = false;
+
+            txtBlockTimer.Visibility = Visibility.Visible;
+            txtBlockTimer.Text = $"Превышено число попыток. Повторный ввод доступен через: {secondsLeft} сек.";
+            timer.Start();
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            secondsLeft--;
+            txtBlockTimer.Text = $"Превышено число попыток. Повторный ввод доступен через: {secondsLeft} сек.";
+
+            if (secondsLeft <= 0)
+            {
+                timer.Stop();
+                txtBlockTimer.Visibility = Visibility.Collapsed;
+
+                txtbLogin.IsEnabled = true;
+                pswbPassword.IsEnabled = true;
+                btnEnter.IsEnabled = true;
+                btnRegistr.IsEnabled = true;
+                txtboxCaptchaVvod.IsEnabled = true;
+                click = 0;
+
+                txtboxCaptchaVvod.Text = "";
+                txtBlockCaptcha.Visibility = Visibility.Collapsed;
+                txtboxCaptcha.Visibility = Visibility.Collapsed;
+                txtboxCaptchaVvod.Visibility = Visibility.Collapsed;
+                currentCaptcha = "";
+            }
+        }
+
+        private void LogAttempt(string login, bool isSuccess, string failReason)
+        {
+                var context = Helper.GetContext();
+                var log = new LoginHistory
+                {
+                    UserLogin = login,
+                    AttemptTime = DateTime.Now,
+                    IsSuccess = isSuccess,
+                    FailReason = failReason
+                };
+                context.LoginHistory.Add(log);
+                context.SaveChanges();
+        }
         private void ALoaded(object sender, RoutedEventArgs e)
         {
             click = 0;
+            lockoutLevel = 0;
             txtBlockCaptcha.Visibility = Visibility.Hidden;
             txtboxCaptcha.Visibility = Visibility.Hidden;
             txtboxCaptchaVvod.Visibility = Visibility.Hidden;

@@ -39,5 +39,6 @@ namespace PZ3_Bortsova.Models
         public virtual DbSet<Type_Clients> Type_Clients { get; set; }
         public virtual DbSet<Type_Property> Type_Property { get; set; }
         public virtual DbSet<Users> Users { get; set; }
+        public virtual DbSet<LoginHistory> LoginHistory { get; set; }
     }
 }
