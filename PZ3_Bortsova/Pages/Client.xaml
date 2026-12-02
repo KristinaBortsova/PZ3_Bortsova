@@ -6,17 +6,22 @@
       xmlns:local="clr-namespace:PZ3_Bortsova.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
+      Unloaded="Page_Unloaded"
       Title="Client"  Background="White">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="99*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="1"
-                    HorizontalAlignment="Center"
+                    HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    Margin="0,40,0,0">
+                    Margin="283,40,0,0">
 
             <TextBlock Text="Добро пожаловать"
                        FontFamily="Times New Roman"
@@ -31,6 +36,15 @@
                        FontSize="18"
                        HorizontalAlignment="Center"
                        Margin="0,0,0,10"/>
+
+            <TextBlock x:Name="txtGreeting" FontSize="22" FontWeight="Bold"  HorizontalAlignment="Center" Margin="10"/>
+            <TextBlock x:Name="txtFIO" FontSize="16" Margin="10"  HorizontalAlignment="Center"/>
+            <TextBlock x:Name="txtRole" FontSize="16" Margin="10"  HorizontalAlignment="Center"/>
+
+            <TextBlock x:Name="txtShiftTimer" Foreground="DarkRed" FontSize="16" Margin="10"  HorizontalAlignment="Center"/>
+
+            <Button x:Name="btnLogout" Content="Выйти" Click="btnLogout_Click" Width="100" Margin="10"  HorizontalAlignment="Center"/>
+
         </StackPanel>
     </Grid>
 </Page>

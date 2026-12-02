@@ -14,8 +14,22 @@
             <ColumnDefinition/>
             <ColumnDefinition Width="260"/>
         </Grid.ColumnDefinitions>
-        <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Image Source="/Resources/3c40b0688e37286b278e32411accd53e.jpg" Width="92" Height="79" Margin="0,0,0,20"/>
+        <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Height="503">
+            <Image Source="/Resources/3c40b0688e37286b278e32411accd53e.jpg" Width="60" Height="56" Margin="0,50,0,0"/>
+            
+            <TextBlock Text="Фамилия:" Margin="10,5,10,0"/>
+            <TextBox x:Name="txtbLastName" Width="200" Margin="10,0,10,10" HorizontalAlignment="Left"/>
+            
+            <TextBlock Text="Имя:" Margin="10,5,10,0"/>
+            <TextBox x:Name="txtbFirstName" Width="200" Margin="10,0,10,10" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="Отчество (необязательно):" Margin="10,5,10,0"/>
+            <TextBox x:Name="txtbPatronymic" Width="200" Margin="10,0,10,10" HorizontalAlignment="Left"/>
+            
+            <TextBlock Text="Укажите число вашей роли" Margin="10,5,10,0"/>
+            <TextBlock Text="(1-Риелтор, 2-Менеджер, 3-Бухгалтер):" Margin="10,5,10,0"/>
+            <TextBox x:Name="txtbRole" Width="200" Margin="10,0,10,10" HorizontalAlignment="Left"/>
+           
             <TextBlock Text="Логин:"/>
             <TextBox x:Name="txtbLogin"/>
             <TextBlock Text="Пароль:"/>
@@ -24,7 +38,7 @@
             <TextBox Visibility="Hidden" x:Name="txtboxCaptcha"/>
             <TextBlock HorizontalAlignment="Center" Visibility="Hidden" x:Name="txtBlockTimer"/>
             <StackPanel Orientation="Horizontal" Height="80" HorizontalAlignment="Center">
-                <Button x:Name="btnRegistr" Margin="5,15,5,5" Content="Зарегистрироваться" FontSize="9" Click="btnRegistr_Click"/>
+                <Button x:Name="btnRegistr" Margin="5,-170,5,5" Content="Зарегистрироваться" FontSize="9" Click="btnRegistr_Click"/>
 
             </StackPanel>
         </StackPanel>

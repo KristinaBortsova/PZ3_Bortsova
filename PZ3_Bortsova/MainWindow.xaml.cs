@@ -26,10 +26,14 @@ namespace PZ3_Bortsova
 
         private void FrmMain_ContentRendered(object sender, EventArgs e)
         {
-            if (FrmMain.CanGoBack)
+            if (FrmMain.Content is Registration)
+            {
                 btnBack.Visibility = Visibility.Visible;
+            }
             else
+            {
                 btnBack.Visibility = Visibility.Hidden;
+            }
         }
 
         private void btnBack_Click(object sender, RoutedEventArgs e)

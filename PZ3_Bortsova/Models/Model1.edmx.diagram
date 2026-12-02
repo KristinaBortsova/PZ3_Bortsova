@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="81cbb5e1167146428c112739d4430f68" Name="Diagram1" ZoomLevel="74">
+      <Diagram DiagramId="81cbb5e1167146428c112739d4430f68" Name="Diagram1" ZoomLevel="79">
         <EntityTypeShape EntityType="PZ4_ModulModel.Clients" Width="1.5" PointX="3" PointY="7.875" IsExpanded="true" />
         <EntityTypeShape EntityType="PZ4_ModulModel.Contracts" Width="1.5" PointX="8.25" PointY="8" IsExpanded="true" />
         <EntityTypeShape EntityType="PZ4_ModulModel.Employees" Width="1.5" PointX="6" PointY="8.125" IsExpanded="true" />
@@ -28,7 +28,6 @@
         <AssociationConnector Association="PZ4_ModulModel.FK_Contracts_Properties" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Contracts_Services" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Contracts_Statuses_Contracts" ManuallyRouted="false" />
-        <AssociationConnector Association="PZ4_ModulModel.FK_Employees_Roles_Employees" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Employees_Users" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Inspections_Employees" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Inspections_Properties" ManuallyRouted="false" />
@@ -36,6 +35,7 @@
         <AssociationConnector Association="PZ4_ModulModel.FK_Properties_Statuses_Properties" ManuallyRouted="false" />
         <AssociationConnector Association="PZ4_ModulModel.FK_Properties_Type_Property" ManuallyRouted="false" />
         <EntityTypeShape EntityType="PZ4_ModulModel.LoginHistory" Width="1.5" PointX="10.375" PointY="0.75" />
+        <AssociationConnector Association="PZ4_ModulModel.FK_Users_Roles_Employees" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

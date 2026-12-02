@@ -28,13 +28,21 @@ namespace PZ3_Bortsova.Pages
         {
             string login = txtbLogin.Text.Trim();
             string password = pswbPassword.Password.Trim();
+            string lastName = txtbLastName.Text.Trim();
+            string firstName = txtbFirstName.Text.Trim();
+            string patronymic = txtbPatronymic.Text.Trim();
+            string role = txtbRole.Text.Trim();
 
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Пожалуйста, заполните все поля", "Внимание");
                 return;
             }
-
+            if (string.IsNullOrEmpty(lastName) || string.IsNullOrEmpty(firstName))
+            {
+                MessageBox.Show("Пожалуйста, введите фамилию и имя", "Внимание");
+                return;
+            }
             try
             {
                 var context = Helper.GetContext();
@@ -47,10 +55,21 @@ namespace PZ3_Bortsova.Pages
 
                 string hashedPassword = PasswordHasher.HashPassword(password);
                 
+                int roleId = 4;
+
+                if (int.TryParse(txtbRole.Text.Trim(), out int parsedRole))
+                {
+                    roleId = parsedRole;
+                }
+
                 Users newUser = new Users
                 {
                     Login = login,
                     Password = hashedPassword,
+                    LastName = string.IsNullOrWhiteSpace(lastName) ? null : lastName,
+                    FirstName = string.IsNullOrWhiteSpace(firstName) ? null : firstName,
+                    Patronymic = string.IsNullOrWhiteSpace(patronymic) ? null : patronymic,
+                    ID_Role = roleId
                 };
                 context.Users.Add(newUser);
                 context.SaveChanges();

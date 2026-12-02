@@ -53,6 +53,19 @@ namespace PZ3_Bortsova.Pages
         private void btnEnter_Click(object sender, RoutedEventArgs e)
         {
             click += 1;
+            TimeSpan currentTime = DateTime.Now.TimeOfDay;
+            TimeSpan startTime = new TimeSpan(10, 0, 0);
+            TimeSpan endTime = new TimeSpan(19, 0, 0);
+
+            if (currentTime < startTime || currentTime > endTime)
+            {
+
+                MessageBox.Show("Доступ запрещен. Рабочее время системы: с 10:00 до 19:00", "Доступ закрыт");
+
+                LogAttempt(txtbLogin.Text.Trim(), false, "Попытка входа в нерабочее время");
+                return;
+            }
+
             string login = txtbLogin.Text.Trim();
             string password = pswbPassword.Password.Trim();
 
@@ -73,7 +86,8 @@ namespace PZ3_Bortsova.Pages
                         LogAttempt(login, true, null);
                         MessageBox.Show("Вы успешно вошли. Добро пожаловать", "Успех");
                         click = 0;
-                        NavigationService.Navigate(new Client(user, "Клиент"));
+                        var userRole = context.Roles_Employees.FirstOrDefault(r => r.ID_Role == user.ID_Role);
+                        NavigationService.Navigate(new Client(user, userRole));
                     }
                     else
                     {
@@ -94,7 +108,8 @@ namespace PZ3_Bortsova.Pages
                         MessageBox.Show("Вы успешно вошли. Добро пожаловать", "Успех");
                         click = 0;
                         lockoutLevel = 0;
-                        NavigationService.Navigate(new Client(user, "Клиент"));
+                        var userRole = context.Roles_Employees.FirstOrDefault(r => r.ID_Role == user.ID_Role);
+                        NavigationService.Navigate(new Client(user, userRole));
                     }
                     else
                     {

@@ -23,17 +23,12 @@ namespace PZ3_Bortsova.Models
     
         public int ID_Employee { get; set; }
         public int ID_User { get; set; }
-        public string Last_Name { get; set; }
-        public string Name { get; set; }
-        public string Patronymic { get; set; }
         public string Phone { get; set; }
         public string Email { get; set; }
-        public int ID_Role { get; set; }
         public System.DateTime Hire_Date { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Contracts> Contracts { get; set; }
-        public virtual Roles_Employees Roles_Employees { get; set; }
         public virtual Users Users { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Inspections> Inspections { get; set; }
